@@ -1,5 +1,5 @@
-import { ExecuteNode } from '@gravitydock/types/src/node';
-import type { InputDefinition, OutputDefinition, PropertyDefinition, NodeCategory } from '@gravitydock/types/src/property';
+import { ExecuteNode } from '@gravitydock/types';
+import type { InputDefinition, OutputDefinition, PropertyDefinition, NodeCategory } from '@gravitydock/types';
 import type { GravityDockAPI } from '@gravitydock/types';
 
 declare const gravityDock: GravityDockAPI;
