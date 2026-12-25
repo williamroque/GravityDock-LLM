@@ -7,6 +7,7 @@ declare const gravityDock: GravityDockAPI;
 export class GenerateEmbeddingNode extends ExecuteNode {
     readonly typeId = 'llm.embedding';
     readonly displayName = 'Generate Embedding';
+    readonly description = 'Generates a numeric embedding vector for input text using Ollama or Gemini.';
     readonly category: NodeCategory = { name: 'AI', accent: 'cyan-500' };
     readonly visible = true;
 

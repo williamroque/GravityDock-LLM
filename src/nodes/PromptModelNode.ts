@@ -7,6 +7,7 @@ declare const gravityDock: GravityDockAPI;
 export class PromptModelNode extends ExecuteNode {
     readonly typeId = 'llm.prompt';
     readonly displayName = 'Prompt Model';
+    readonly description = 'Sends a prompt to an Ollama or Gemini language model and returns the text response.';
     readonly category: NodeCategory = { name: 'AI', accent: 'cyan-500' };
     readonly visible = true;
 

@@ -8,6 +8,7 @@ declare const gravityDock: GravityDockAPI;
 export class GenerateDataframeNode extends ExecuteNode {
     readonly typeId = 'llm.dataframe';
     readonly displayName = 'Generate Dataframe';
+    readonly description = 'Generates structured dataframe rows from a prompt using an LLM constrained to an input schema.';
     readonly category: NodeCategory = { name: 'AI', accent: 'cyan-500' };
     readonly visible = true;
 
