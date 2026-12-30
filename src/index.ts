@@ -34,17 +34,30 @@ gravityDock.onEvaluateNode(async ({ typeId, inputs, properties }: any) => {
     }
 
     const deserialize = (obj: any): any => {
-        if (!obj) return obj;
+        if (!obj || typeof obj !== 'object') return obj;
+        if (obj.__arqueroCols && typeof obj.__arqueroCols === 'object') {
+            const cols = Array.isArray(obj.columns) ? obj.columns : Object.keys(obj.__arqueroCols);
+            const firstCol = cols.length > 0 ? obj.__arqueroCols[cols[0]] : [];
+            const rowCount = firstCol ? Math.min(firstCol.length || 0, 50) : 0;
+            const rows: Record<string, any>[] = [];
+            for (let i = 0; i < rowCount; i++) {
+                const row: Record<string, any> = {};
+                for (const c of cols) row[c] = obj.__arqueroCols[c]?.[i];
+                rows.push(row);
+            }
+            return { __arqueroData: rows, columns: cols };
+        }
+        if (obj.__dfRef === 1 && Array.isArray(obj.sampleRows)) {
+            return { __arqueroData: obj.sampleRows, columns: obj.columns };
+        }
         if (obj.__arqueroData) {
             return (globalThis as any).aq ? (globalThis as any).aq.from(obj.__arqueroData) : obj.__arqueroData;
         }
+        if (ArrayBuffer.isView(obj) || obj instanceof ArrayBuffer) return obj;
         if (Array.isArray(obj)) return obj.map(deserialize);
-        if (typeof obj === 'object') {
-            const res: any = {};
-            for (const k in obj) res[k] = deserialize(obj[k]);
-            return res;
-        }
-        return obj;
+        const res: any = {};
+        for (const k in obj) res[k] = deserialize(obj[k]);
+        return res;
     };
 
     const serialize = (obj: any): any => {

@@ -60,7 +60,9 @@ export class GenerateDataframeNode extends ExecuteNode {
         const contentStr = (inputs.Content || properties.content || '').toString();
         let schemaTable = inputs.Schema;
         
-        if (schemaTable && schemaTable.__arqueroData) {
+        if (schemaTable && schemaTable.__dfRef === 1 && Array.isArray(schemaTable.sampleRows)) {
+            schemaTable = schemaTable.sampleRows;
+        } else if (schemaTable && schemaTable.__arqueroData) {
             schemaTable = schemaTable.__arqueroData;
         }
 
