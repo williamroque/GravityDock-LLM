@@ -1,7 +1,7 @@
 {
   "id": "com.gravitydock.llm",
   "name": "LLM Integration",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Integration with Ollama and Gemini for language modeling and embeddings.",
   "main": "dist/index.js",
   "permissions": [
